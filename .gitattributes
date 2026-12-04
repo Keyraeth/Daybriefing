@@ -1,0 +1,14 @@
+# Fine riga coerenti su ogni sistema.
+* text=auto
+# Gli script per Linux/macOS devono avere fine riga LF, quelli Windows CRLF.
+gradlew text eol=lf
+*.sh text eol=lf
+*.bat text eol=crlf
+*.ps1 text eol=crlf
+# File binari
+*.jar binary
+*.png binary
+*.webp binary
+# Voci naturali (26/11/2026): il dizionario di pronuncia e i file di prova si confrontano byte per byte, con LF.
+app/src/main/assets/speech/*.txt text eol=lf
+app/src/test/resources/** -text

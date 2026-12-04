@@ -1,0 +1,4 @@
+# Profilo di avvio di Daybriefing: tutto il codice dell'app viene precompilato all'installazione
+# (le librerie Compose, Room e AndroidX portano già il loro profilo).
+HSPLit/daybriefing/app/**;->**(**)**
+Lit/daybriefing/app/**;

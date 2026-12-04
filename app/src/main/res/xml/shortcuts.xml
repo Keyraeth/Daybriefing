@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Scorciatoie tenendo premuta l'icona dell'app. -->
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="add_medicine"
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_medicine"
+        android:shortcutShortLabel="@string/shortcut_medicine_short"
+        android:shortcutLongLabel="@string/shortcut_medicine_long">
+        <intent
+            android:action="it.daybriefing.app.shortcut.medicine"
+            android:targetPackage="it.daybriefing.app"
+            android:targetClass="it.daybriefing.app.MainActivity" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="add_deadline"
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_deadline"
+        android:shortcutShortLabel="@string/shortcut_deadline_short"
+        android:shortcutLongLabel="@string/shortcut_deadline_long">
+        <intent
+            android:action="it.daybriefing.app.shortcut.deadline"
+            android:targetPackage="it.daybriefing.app"
+            android:targetClass="it.daybriefing.app.MainActivity" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="add_task"
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_task"
+        android:shortcutShortLabel="@string/shortcut_task_short"
+        android:shortcutLongLabel="@string/shortcut_task_long">
+        <intent
+            android:action="it.daybriefing.app.shortcut.task"
+            android:targetPackage="it.daybriefing.app"
+            android:targetClass="it.daybriefing.app.MainActivity" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="dose_history"
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_history"
+        android:shortcutShortLabel="@string/shortcut_history_short"
+        android:shortcutLongLabel="@string/shortcut_history_long">
+        <intent
+            android:action="it.daybriefing.app.shortcut.history"
+            android:targetPackage="it.daybriefing.app"
+            android:targetClass="it.daybriefing.app.MainActivity" />
+    </shortcut>
+</shortcuts>

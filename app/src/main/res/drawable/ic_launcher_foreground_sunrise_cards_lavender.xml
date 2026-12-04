@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Primo piano dell'icona: 135, D che sorge a carte, lavanda. Generato da tools/icone/genera-icone-android.js: non modificare a mano. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <group android:translateX="-6" android:translateY="-6" android:scaleX="0.8" android:scaleY="0.8" android:pivotX="54" android:pivotY="54">
+        <group android:translateY="-3">
+            <group android:rotation="-90" android:pivotX="54" android:pivotY="54">
+                <path android:fillColor="#FF5A2E8A" android:fillType="evenOdd" android:pathData="M39,31 H50 A23,23 0 0 1 50,77 H39 A4,4 0 0 1 35,73 V35 A4,4 0 0 1 39,31 Z M45.5,40 H50 A14,14 0 0 1 50,68 H45.5 A1.5,1.5 0 0 1 44,66.5 V41.5 A1.5,1.5 0 0 1 45.5,40 Z" />
+            </group>
+            <path android:fillColor="#FF5A2E8A" android:pathData="M48,59 A6,6 0 1 0 60,59 A6,6 0 1 0 48,59 Z" />
+            <path android:fillColor="#FF5A2E8A" android:pathData="M31.75,73 H76.25 A1.75,1.75 0 0 1 78,74.75 V74.75 A1.75,1.75 0 0 1 76.25,76.5 H31.75 A1.75,1.75 0 0 1 30,74.75 V74.75 A1.75,1.75 0 0 1 31.75,73 Z" />
+        </group>
+    </group>
+    <group android:scaleX="0.8" android:scaleY="0.8" android:pivotX="54" android:pivotY="54">
+        <group android:translateY="-3">
+            <group android:rotation="-90" android:pivotX="54" android:pivotY="54">
+                <path android:fillColor="#FF8A3FA8" android:fillType="evenOdd" android:pathData="M39,31 H50 A23,23 0 0 1 50,77 H39 A4,4 0 0 1 35,73 V35 A4,4 0 0 1 39,31 Z M45.5,40 H50 A14,14 0 0 1 50,68 H45.5 A1.5,1.5 0 0 1 44,66.5 V41.5 A1.5,1.5 0 0 1 45.5,40 Z" />
+            </group>
+            <path android:fillColor="#FF5A2E8A" android:pathData="M48,59 A6,6 0 1 0 60,59 A6,6 0 1 0 48,59 Z" />
+            <path android:fillColor="#FF8A3FA8" android:pathData="M31.75,73 H76.25 A1.75,1.75 0 0 1 78,74.75 V74.75 A1.75,1.75 0 0 1 76.25,76.5 H31.75 A1.75,1.75 0 0 1 30,74.75 V74.75 A1.75,1.75 0 0 1 31.75,73 Z" />
+        </group>
+    </group>
+    <group android:translateX="6" android:translateY="6" android:scaleX="0.8" android:scaleY="0.8" android:pivotX="54" android:pivotY="54">
+        <group android:translateY="-3">
+            <group android:rotation="-90" android:pivotX="54" android:pivotY="54">
+                <path android:fillType="evenOdd" android:pathData="M39,31 H50 A23,23 0 0 1 50,77 H39 A4,4 0 0 1 35,73 V35 A4,4 0 0 1 39,31 Z M45.5,40 H50 A14,14 0 0 1 50,68 H45.5 A1.5,1.5 0 0 1 44,66.5 V41.5 A1.5,1.5 0 0 1 45.5,40 Z">
+                    <aapt:attr name="android:fillColor">
+                        <gradient android:type="linear" android:startX="35" android:startY="31" android:endX="73" android:endY="77" android:startColor="#FFFFB3C7" android:endColor="#FFB44FC2" />
+                    </aapt:attr>
+                </path>
+            </group>
+            <path android:pathData="M48,59 A6,6 0 1 0 60,59 A6,6 0 1 0 48,59 Z">
+                <aapt:attr name="android:fillColor">
+                    <gradient android:type="linear" android:startX="54" android:startY="53" android:endX="54" android:endY="65" android:startColor="#FFFFE0EA" android:endColor="#FFFFB3C7" />
+                </aapt:attr>
+            </path>
+            <path android:pathData="M31.75,73 H76.25 A1.75,1.75 0 0 1 78,74.75 V74.75 A1.75,1.75 0 0 1 76.25,76.5 H31.75 A1.75,1.75 0 0 1 30,74.75 V74.75 A1.75,1.75 0 0 1 31.75,73 Z">
+                <aapt:attr name="android:fillColor">
+                    <gradient android:type="linear" android:startX="30" android:startY="73" android:endX="78" android:endY="76.5" android:startColor="#FFFFB3C7" android:endColor="#FFB44FC2" />
+                </aapt:attr>
+            </path>
+        </group>
+    </group>
+</vector>

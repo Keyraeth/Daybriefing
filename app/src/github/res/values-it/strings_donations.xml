@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Testi delle donazioni, solo nella versione GitHub: perché stanno qui, in ../values/strings_donations.xml. -->
+<resources>
+    <string name="support_github_who">Daybriefing è gratis, senza pubblicità e a codice aperto. Lo faccio da solo, nel tempo libero.</string>
+    <string name="support_github_costs">Le spese vere: l\'iscrizione a Google Play (25 dollari, una volta sola) e, se la Condivisione crescerà, il server di Firebase. Una donazione aiuta a coprirle e a dedicare più tempo all\'app. Non sblocca niente: tutte le funzioni sono già per tutti.</string>
+    <string name="invite_donate_text">Daybriefing è gratis e senza pubblicità. Se ti è utile, puoi sostenerlo con una donazione.</string>
+    <string name="invite_donate_action">Sostieni</string>
+</resources>

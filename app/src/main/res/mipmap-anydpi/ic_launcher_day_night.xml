@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 127, D giorno e notte a strisce. Generato da tools/icone/genera-icone-android.js. -->
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+    <background android:drawable="@drawable/ic_launcher_background_day_night" />
+    <foreground android:drawable="@drawable/ic_launcher_foreground_day_night" />
+    <monochrome android:drawable="@drawable/ic_launcher_monochrome" />
+</adaptive-icon>

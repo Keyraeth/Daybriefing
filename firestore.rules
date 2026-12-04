@@ -1,0 +1,296 @@
+rules_version = '2';
+
+// Regole di Firestore per la condivisione tra persone di Daybriefing.
+// Vanno copiate nella console di Firebase (Firestore Database > Regole > Pubblica) ogni volta che cambiano.
+// Sul server ci sono solo identificativi anonimi e contenuti cifrati sul telefono: queste regole impediscono
+// a chi non è nel gruppo di leggerli, di cancellarli o di entrare senza un invito valido.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    match /groups/{gid} {
+      function groupPath() {
+        return /databases/$(database)/documents/groups/$(gid);
+      }
+      function isMember() {
+        return signedIn() && exists(groupPath()) && request.auth.uid in get(groupPath()).data.members;
+      }
+      // Dati di una persona che non è (più) nel gruppo: qualunque membro può eliminarli.
+      function isOrphan(uid) {
+        return isMember() && !(uid in get(groupPath()).data.members);
+      }
+      function onlyChanged(keys) {
+        return request.resource.data.diff(resource.data).affectedKeys().hasOnly(keys);
+      }
+      function before() {
+        return resource.data.members.toSet();
+      }
+      function after() {
+        return request.resource.data.members.toSet();
+      }
+      function ownerKept() {
+        return request.resource.data.owner == resource.data.owner;
+      }
+
+      // Entrare: solo con un biglietto d'invito esistente e non scaduto, aggiungendo solo se stessi,
+      // senza superare il numero massimo di persone. Il biglietto va eliminato nella stessa scrittura
+      // (!existsAfter): così vale per una persona sola anche se il codice finisce in mano ad altri.
+      function joining() {
+        let invite = /databases/$(database)/documents/groups/$(gid)/invites/$(request.resource.data.joinedWith);
+        return onlyChanged(['members', 'joinedWith'])
+          && !(request.auth.uid in resource.data.members)
+          && after() == before().union([request.auth.uid].toSet())
+          && request.resource.data.members.size() <= resource.data.max
+          && exists(invite)
+          && get(invite).data.expires > request.time
+          && !existsAfter(invite);
+      }
+      // Uscire: si toglie solo se stessi; chi ha creato il gruppo può lasciare il ruolo a chi resta.
+      function leaving() {
+        return onlyChanged(['members', 'owner'])
+          && request.auth.uid in resource.data.members
+          && after() == before().difference([request.auth.uid].toSet())
+          && (ownerKept() || (resource.data.owner == request.auth.uid && request.resource.data.owner in after()));
+      }
+      // Il proprietario può togliere gli altri (non se stesso: per quello c'è "uscire").
+      function ownerRemoving() {
+        return onlyChanged(['members'])
+          && resource.data.owner == request.auth.uid
+          && request.auth.uid in request.resource.data.members
+          && before().hasAll(after());
+      }
+      // Pulizia: chiunque resti può togliere una persona che non dà segni di vita da 60 giorni
+      // (app disinstallata senza uscire). Se era il proprietario, il ruolo passa a chi fa la pulizia.
+      function staleRemoving() {
+        let gone = request.resource.data.removing;
+        let profile = /databases/$(database)/documents/groups/$(gid)/profiles/$(gone);
+        return onlyChanged(['members', 'removing', 'owner'])
+          && request.auth.uid in resource.data.members
+          && gone != request.auth.uid
+          && gone in resource.data.members
+          && after() == before().difference([gone].toSet())
+          && exists(profile)
+          && get(profile).data.updated < request.time - duration.value(60, 'd')
+          && (ownerKept() || (resource.data.owner == gone && request.resource.data.owner == request.auth.uid));
+      }
+
+      // Nome del gruppo (cifrato): lo cambia chi l'ha creato.
+      function renaming() {
+        return onlyChanged(['box'])
+          && resource.data.owner == request.auth.uid
+          && request.resource.data.box is string
+          && request.resource.data.box.size() < 4000;
+      }
+
+      allow get: if signedIn() && request.auth.uid in resource.data.members;
+      allow list: if false;
+      // max: al massimo 4 persone (scelta del 02/12/2026; nell'app `SHARE_MAX_PEOPLE`: si cambiano insieme).
+      allow create: if signedIn()
+        && request.resource.data.keys().hasOnly(['owner', 'members', 'max', 'created', 'box'])
+        && request.resource.data.owner == request.auth.uid
+        && request.resource.data.members == [request.auth.uid]
+        && request.resource.data.max == 4
+        && (!('box' in request.resource.data) || (request.resource.data.box is string && request.resource.data.box.size() < 4000));
+      allow update: if signedIn() && (joining() || leaving() || ownerRemoving() || staleRemoving() || renaming());
+      allow delete: if signedIn() && resource.data.members == [request.auth.uid];
+
+      // Biglietti d'invito: si leggono solo conoscendone il codice esatto (casuale), durano al massimo 2 giorni,
+      // valgono per una persona sola: li elimina chi entra, nella stessa scrittura con cui entra (joining).
+      match /invites/{inviteId} {
+        allow get: if signedIn();
+        allow list: if isMember();
+        allow create: if isMember()
+          && request.resource.data.keys().hasOnly(['by', 'expires'])
+          && request.resource.data.by == request.auth.uid
+          && request.resource.data.expires is timestamp
+          && request.resource.data.expires < request.time + duration.value(2, 'd');
+        allow delete: if isMember()
+          || (signedIn()
+            && request.auth.uid in getAfter(groupPath()).data.members
+            && getAfter(groupPath()).data.joinedWith == inviteId);
+      }
+
+      // Profili (nome e scelte, cifrati): li leggono i membri; ognuno scrive solo il proprio.
+      match /profiles/{uid} {
+        allow read: if isMember();
+        allow create, update: if isMember()
+          && request.auth.uid == uid
+          && request.resource.data.keys().hasOnly(['box', 'updated'])
+          && request.resource.data.box is string
+          && request.resource.data.box.size() < 20000
+          && request.resource.data.updated == request.time;
+        allow delete: if signedIn() && (request.auth.uid == uid || isOrphan(uid));
+      }
+
+      // Dati delle sezioni condivise (cifrati): li leggono i membri; ognuno scrive solo i propri.
+      match /shared/{uid}/areas/{area} {
+        allow read: if isMember();
+        allow create, update: if isMember()
+          && request.auth.uid == uid
+          && request.resource.data.keys().hasOnly(['box', 'updated'])
+          && request.resource.data.box is string
+          && request.resource.data.box.size() < 1000000
+          && request.resource.data.updated == request.time;
+        allow delete: if signedIn() && (request.auth.uid == uid || isOrphan(uid));
+      }
+
+      // "Ricordaglielo": un membro manda un promemoria (cifrato) a un altro membro. Lo leggono e lo eliminano
+      // solo chi lo riceve e chi lo ha mandato.
+      match /nudges/{nudgeId} {
+        allow create: if isMember()
+          && request.resource.data.keys().hasOnly(['to', 'from', 'box', 'created'])
+          && request.resource.data.from == request.auth.uid
+          && request.resource.data.to != request.auth.uid
+          && request.resource.data.to in get(groupPath()).data.members
+          && request.resource.data.box is string
+          && request.resource.data.box.size() < 4000
+          && request.resource.data.created == request.time;
+        allow read, delete: if signedIn()
+          && (resource.data.to == request.auth.uid || resource.data.from == request.auth.uid);
+      }
+
+      // Disegni delle note condivise (cifrati, uno per documento): stesse regole delle sezioni.
+      match /shared/{uid}/drawings/{noteId} {
+        allow read: if isMember();
+        allow create, update: if isMember()
+          && request.auth.uid == uid
+          && request.resource.data.keys().hasOnly(['box', 'updated'])
+          && request.resource.data.box is string
+          && request.resource.data.box.size() < 1000000
+          && request.resource.data.updated == request.time;
+        allow delete: if signedIn() && (request.auth.uid == uid || isOrphan(uid));
+      }
+    }
+
+    // ---------------- Spese in comune: liste separate, ognuna con le sue persone ----------------
+    // Stesse regole del gruppo per entrare, uscire, togliere e fare pulizia; in più le spese (cifrate).
+    match /splits/{lid} {
+      function listPath() {
+        return /databases/$(database)/documents/splits/$(lid);
+      }
+      function isMember() {
+        return signedIn() && exists(listPath()) && request.auth.uid in get(listPath()).data.members;
+      }
+      function isOrphan(uid) {
+        return isMember() && !(uid in get(listPath()).data.members);
+      }
+      function lastMember() {
+        return isMember() && get(listPath()).data.members == [request.auth.uid];
+      }
+      function onlyChanged(keys) {
+        return request.resource.data.diff(resource.data).affectedKeys().hasOnly(keys);
+      }
+      function before() {
+        return resource.data.members.toSet();
+      }
+      function after() {
+        return request.resource.data.members.toSet();
+      }
+      function ownerKept() {
+        return request.resource.data.owner == resource.data.owner;
+      }
+      function joining() {
+        let invite = /databases/$(database)/documents/splits/$(lid)/invites/$(request.resource.data.joinedWith);
+        return onlyChanged(['members', 'joinedWith'])
+          && !(request.auth.uid in resource.data.members)
+          && after() == before().union([request.auth.uid].toSet())
+          && request.resource.data.members.size() <= resource.data.max
+          && exists(invite)
+          && get(invite).data.expires > request.time
+          && !existsAfter(invite);
+      }
+      function leaving() {
+        return onlyChanged(['members', 'owner'])
+          && request.auth.uid in resource.data.members
+          && after() == before().difference([request.auth.uid].toSet())
+          && (ownerKept() || (resource.data.owner == request.auth.uid && request.resource.data.owner in after()));
+      }
+      function ownerRemoving() {
+        return onlyChanged(['members'])
+          && resource.data.owner == request.auth.uid
+          && request.auth.uid in request.resource.data.members
+          && before().hasAll(after());
+      }
+      function staleRemoving() {
+        let gone = request.resource.data.removing;
+        let profile = /databases/$(database)/documents/splits/$(lid)/profiles/$(gone);
+        return onlyChanged(['members', 'removing', 'owner'])
+          && request.auth.uid in resource.data.members
+          && gone != request.auth.uid
+          && gone in resource.data.members
+          && after() == before().difference([gone].toSet())
+          && exists(profile)
+          && get(profile).data.updated < request.time - duration.value(60, 'd')
+          && (ownerKept() || (resource.data.owner == gone && request.resource.data.owner == request.auth.uid));
+      }
+      // Nome e simbolo della lista (cifrati): li cambia chi l'ha creata.
+      function renaming() {
+        return onlyChanged(['box'])
+          && resource.data.owner == request.auth.uid
+          && request.resource.data.box is string
+          && request.resource.data.box.size() < 4000;
+      }
+
+      allow get: if signedIn() && request.auth.uid in resource.data.members;
+      allow list: if false;
+      // max: al massimo 4 persone (scelta del 02/12/2026; nell'app `SHARE_MAX_PEOPLE`: si cambiano insieme).
+      allow create: if signedIn()
+        && request.resource.data.keys().hasOnly(['owner', 'members', 'max', 'created', 'box'])
+        && request.resource.data.owner == request.auth.uid
+        && request.resource.data.members == [request.auth.uid]
+        && request.resource.data.max == 4
+        && request.resource.data.box is string
+        && request.resource.data.box.size() < 4000;
+      allow update: if signedIn() && (joining() || leaving() || ownerRemoving() || staleRemoving() || renaming());
+      allow delete: if signedIn() && resource.data.members == [request.auth.uid];
+
+      match /invites/{inviteId} {
+        allow get: if signedIn();
+        allow list: if isMember();
+        allow create: if isMember()
+          && request.resource.data.keys().hasOnly(['by', 'expires'])
+          && request.resource.data.by == request.auth.uid
+          && request.resource.data.expires is timestamp
+          && request.resource.data.expires < request.time + duration.value(2, 'd');
+        allow delete: if isMember()
+          || (signedIn()
+            && request.auth.uid in getAfter(listPath()).data.members
+            && getAfter(listPath()).data.joinedWith == inviteId);
+      }
+
+      match /profiles/{uid} {
+        allow read: if isMember();
+        allow create, update: if isMember()
+          && request.auth.uid == uid
+          && request.resource.data.keys().hasOnly(['box', 'updated'])
+          && request.resource.data.box is string
+          && request.resource.data.box.size() < 20000
+          && request.resource.data.updated == request.time;
+        allow delete: if signedIn() && (request.auth.uid == uid || isOrphan(uid));
+      }
+
+      // Spese: le leggono i membri; ognuno aggiunge, modifica ed elimina solo le proprie.
+      // L'ultima persona che esce elimina tutto.
+      match /expenses/{eid} {
+        allow read: if isMember();
+        allow create: if isMember()
+          && request.resource.data.keys().hasOnly(['by', 'box', 'updated'])
+          && request.resource.data.by == request.auth.uid
+          && request.resource.data.box is string
+          && request.resource.data.box.size() < 8000
+          && request.resource.data.updated == request.time;
+        allow update: if isMember()
+          && resource.data.by == request.auth.uid
+          && request.resource.data.keys().hasOnly(['by', 'box', 'updated'])
+          && request.resource.data.by == request.auth.uid
+          && request.resource.data.box is string
+          && request.resource.data.box.size() < 8000
+          && request.resource.data.updated == request.time;
+        allow delete: if (isMember() && resource.data.by == request.auth.uid) || lastMember();
+      }
+    }
+  }
+}

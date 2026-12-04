@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Primo piano dell'icona: 127, D giorno e notte a strisce, carbone. Generato da tools/icone/genera-icone-android.js: non modificare a mano. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <group android:translateX="5">
+        <group>
+            <clip-path android:pathData="M39,31 H50 A23,23 0 0 1 50,77 H39 A4,4 0 0 1 35,73 V35 A4,4 0 0 1 39,31 Z" />
+            <path android:pathData="M30,28 H50 V80 H30 Z">
+                <aapt:attr name="android:fillColor">
+                    <gradient android:type="linear" android:startX="40" android:startY="28" android:endX="40" android:endY="80" android:startColor="#FF4A4A52" android:endColor="#FF26262B" />
+                </aapt:attr>
+            </path>
+            <group>
+                <clip-path android:pathData="M50,0 H80 V60.5 H50 Z M50,62.7 H80 V66.5 H50 Z M50,69.3 H80 V72.4 H50 Z M50,75.6 H80 V108 H50 Z" />
+                <path android:pathData="M50,28 H78 V80 H50 Z">
+                    <aapt:attr name="android:fillColor">
+                        <gradient android:type="linear" android:startX="50" android:startY="28" android:endX="78" android:endY="80" android:startColor="#FFFFFFFF" android:endColor="#FF9A9AA2" />
+                    </aapt:attr>
+                </path>
+            </group>
+        </group>
+        <path android:fillColor="#FFFFFFFF" android:pathData="M37.9,45 A4.6,4.6 0 1 0 47.1,45 A4.6,4.6 0 1 0 37.9,45 Z" />
+        <path android:fillColor="#FF404047" android:pathData="M40.614,43.39 A4.002,4.002 0 1 0 48.618,43.39 A4.002,4.002 0 1 0 40.614,43.39 Z" />
+        <path android:fillColor="#FFFF4F7B" android:pathData="M56,49 A5,5 0 1 0 66,49 A5,5 0 1 0 56,49 Z" />
+    </group>
+</vector>

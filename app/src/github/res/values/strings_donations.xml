@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Testi delle donazioni, solo nella versione GitHub (fase 4 dell'app gratis, 03/12/2026: scelta dell'utente di non
+  lasciare questi testi nell'APK play, nemmeno nascosti). La versione play ha gli stessi nomi, vuoti,
+  in src/play/res/values/strings_donations.xml: il codice comune li cita, ma li mostra solo se BuildConfig.DONATIONS.
+  Testi scelti dall'utente il 02/12/2026 (docs/aree/premium.md, «Due versioni dell'app»).
+-->
+<resources>
+    <string name="support_github_who">Daybriefing is free, ad-free and open source. I make it on my own, in my spare time.</string>
+    <string name="support_github_costs">The real costs: the Google Play registration (25 dollars, once) and, if Sharing grows, the Firebase server. A donation helps cover them and gives the app more of my time. It unlocks nothing: every feature is already for everyone.</string>
+    <string name="support_github_sponsors" translatable="false">GitHub Sponsors</string>
+    <string name="support_liberapay" translatable="false">Liberapay</string>
+    <string name="support_kofi" translatable="false">Ko-fi</string>
+    <string name="invite_donate_text">Daybriefing is free and ad-free. If you find it useful, you can support it with a donation.</string>
+    <string name="invite_donate_action">Support</string>
+</resources>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Primo piano dell'icona: 130, quaderno a strisce, mare. Generato da tools/icone/genera-icone-android.js: non modificare a mano. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <group>
+        <clip-path android:pathData="M0,0 H108 V63.5 H0 Z M0,65.7 H108 V69 H0 Z M0,71.8 H108 V74 H0 Z M0,77.2 H108 V108 H0 Z" />
+        <path android:pathData="M40,30 H71 A5,5 0 0 1 76,35 V73 A5,5 0 0 1 71,78 H40 A5,5 0 0 1 35,73 V35 A5,5 0 0 1 40,30 Z">
+            <aapt:attr name="android:fillColor">
+                <gradient android:type="linear" android:startX="35" android:startY="30" android:endX="76" android:endY="78" android:startColor="#FF8FDCEB" android:endColor="#FF2F7FD0" />
+            </aapt:attr>
+        </path>
+    </group>
+    <path android:fillColor="#FFFFF6D6" android:pathData="M31.7,36 H37.3 A1.7,1.7 0 0 1 39,37.7 V37.7 A1.7,1.7 0 0 1 37.3,39.4 H31.7 A1.7,1.7 0 0 1 30,37.7 V37.7 A1.7,1.7 0 0 1 31.7,36 Z" />
+    <path android:fillColor="#FFFFF6D6" android:pathData="M31.7,44 H37.3 A1.7,1.7 0 0 1 39,45.7 V45.7 A1.7,1.7 0 0 1 37.3,47.4 H31.7 A1.7,1.7 0 0 1 30,45.7 V45.7 A1.7,1.7 0 0 1 31.7,44 Z" />
+    <path android:fillColor="#FFFFF6D6" android:pathData="M31.7,52 H37.3 A1.7,1.7 0 0 1 39,53.7 V53.7 A1.7,1.7 0 0 1 37.3,55.4 H31.7 A1.7,1.7 0 0 1 30,53.7 V53.7 A1.7,1.7 0 0 1 31.7,52 Z" />
+    <path android:fillColor="#FFFFF6D6" android:pathData="M31.7,60 H37.3 A1.7,1.7 0 0 1 39,61.7 V61.7 A1.7,1.7 0 0 1 37.3,63.4 H31.7 A1.7,1.7 0 0 1 30,61.7 V61.7 A1.7,1.7 0 0 1 31.7,60 Z" />
+    <path android:fillColor="#FFFFF6D6" android:pathData="M31.7,68 H37.3 A1.7,1.7 0 0 1 39,69.7 V69.7 A1.7,1.7 0 0 1 37.3,71.4 H31.7 A1.7,1.7 0 0 1 30,69.7 V69.7 A1.7,1.7 0 0 1 31.7,68 Z" />
+    <group android:translateX="3.5" android:translateY="-6" android:scaleX="0.42" android:scaleY="0.42" android:pivotX="54" android:pivotY="54">
+        <path android:fillColor="#FF0E2A4A" android:fillType="evenOdd" android:pathData="M39,31 H50 A23,23 0 0 1 50,77 H39 A4,4 0 0 1 35,73 V35 A4,4 0 0 1 39,31 Z M45.5,40 H50 A14,14 0 0 1 50,68 H45.5 A1.5,1.5 0 0 1 44,66.5 V41.5 A1.5,1.5 0 0 1 45.5,40 Z" />
+    </group>
+</vector>

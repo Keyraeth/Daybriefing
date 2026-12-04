@@ -1,0 +1,33 @@
+# Compilazione e cache
+.gradle/
+build/
+.kotlin/
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Impostazioni locali (percorso dell'SDK su questo PC)
+local.properties
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# Chiavi di firma e segreti: NON vanno mai nel repository (nemmeno privato)
+*.jks
+*.keystore
+keystore.properties
+signing.properties
+google-services.json
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# APK da provare sul telefono
+dist/
+
+# Cache di Python degli strumenti di prova.
+__pycache__/
