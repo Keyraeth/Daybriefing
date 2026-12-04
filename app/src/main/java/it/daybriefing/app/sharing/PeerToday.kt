@@ -272,7 +272,7 @@ fun PeerTodayScreen(viewKey: String, onSwitch: (String?) -> Unit, vm: PeersViewM
     }
 }
 
-/** "Avvisami se Giulia salta una medicina", con l'attesa (30 min, 1 h, 2 h). Per tutti dal 02/12/2026 (prima Premium). */
+/** "Avvisami se Giulia salta una medicina", con l'attesa (30 min, 1 h, 2 h). */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun MedicineWatchRow(uid: String, name: String, vm: PeersViewModel) {

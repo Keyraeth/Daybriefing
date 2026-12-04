@@ -3,7 +3,7 @@
   Testi delle donazioni, solo nella versione GitHub (fase 4 dell'app gratis, 03/12/2026: scelta dell'utente di non
   lasciare questi testi nell'APK play, nemmeno nascosti). La versione play ha gli stessi nomi, vuoti,
   in src/play/res/values/strings_donations.xml: il codice comune li cita, ma li mostra solo se BuildConfig.DONATIONS.
-  Testi scelti dall'utente il 02/12/2026 (docs/aree/premium.md, «Due versioni dell'app»).
+  Testi scelti dall'utente il 02/12/2026.
 -->
 <resources>
     <string name="support_github_who">Daybriefing is free, ad-free and open source. I make it on my own, in my spare time.</string>

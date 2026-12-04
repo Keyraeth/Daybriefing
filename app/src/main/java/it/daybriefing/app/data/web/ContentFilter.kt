@@ -9,7 +9,7 @@ import android.webkit.WebResourceRequest
  * invisibile). Le estensioni come uBlock non funzionano nelle WebView: questo è l'equivalente, con le stesse liste
  * pubbliche, incluse nell'app (`assets/filters`, aggiornate con `tools\update-filter-lists.ps1`; nessuna richiesta esterna):
  * - EasyPrivacy = tracciatori, bloccati per tutti (è una questione di privacy);
- * - EasyList + EasyList Italy = pubblicità, bloccata per tutti dal 02/12/2026 (prima solo con il Premium).
+ * - EasyList + EasyList Italy = pubblicità, bloccata anche questa.
  *
  * Si usa la parte più diffusa della sintassi di Adblock Plus: blocco delle richieste (eccezioni `@@`, `$third-party`,
  * `$domain=`) e riquadri nascosti con il CSS (`##`, `#@#`, `$generichide`, `$elemhide`). Le regole che non si

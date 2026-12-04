@@ -495,7 +495,7 @@
     <string name="about_contact">Scrivici: %1$s</string>
     <string name="support_title">Sostieni Daybriefing</string>
     <string name="support_settings_desc">Gratis, senza pubblicità, fatto da una persona sola</string>
-    <string name="support_play_text">Daybriefing è gratis, senza pubblicità e fatto da una persona sola. Le regole di Google Play non permettono di spiegare qui come sostenerlo, controlla la pagina Github.</string>
+    <string name="support_play_text">Daybriefing è gratis, senza pubblicità e fatto da una persona sola. Le regole di Google Play non permettono di spiegare qui come sostenerlo, controlla la pagina GitHub.</string>
     <string name="invite_review_text">Mi piacerebbe sapere come ti trovi con Daybriefing: lascia una recensione onesta su ciò che pensi, se ci sono problemi mi aiuterà a capire quali sono. Ti ringrazio in anticipo!</string>
     <string name="invite_review_now">Recensisci adesso</string>
     <string name="invite_review_report">Segnala un problema</string>
@@ -1541,14 +1541,14 @@
     <string name="news_saved_offline">leggibile senza internet</string>
     <string name="news_saved_online">serve internet</string>
     <string name="summary_listen">Ascolta il riepilogo</string>
-    <!-- Lettore nella tendina delle notifiche durante la lettura ad alta voce (scelte dell'utente del 25/11/2026, docs/aree/notizie.md) -->
+    <!-- Lettore nella tendina delle notifiche durante la lettura ad alta voce (scelte dell'utente del 25/11/2026) -->
     <string name="read_aloud_summary_title">Riepilogo di oggi</string>
     <string name="read_aloud_pause">Pausa</string>
     <string name="read_aloud_resume">Riprendi</string>
     <string name="read_aloud_stop">Ferma</string>
     <string name="channel_read_aloud">Lettura ad alta voce</string>
     <string name="channel_read_aloud_desc">Il lettore con pausa e ferma mentre si ascolta una notizia o il riepilogo</string>
-    <!-- «Ascolta il riepilogo», modo «Amichevole» (scelta dell'utente del 25/11/2026, docs/aree/notizie.md) -->
+    <!-- «Ascolta il riepilogo», modo «Amichevole» (scelta dell'utente del 25/11/2026) -->
     <string name="speak_today">Oggi è %1$s.</string>
     <string name="speak_date_pattern">EEEE d MMMM</string>
     <plurals name="speak_weather">

@@ -16,7 +16,7 @@ import java.util.Locale
 
 /**
  * Testo di «Ascolta il riepilogo» in cima a 'Oggi', nel modo «Amichevole» scelto dall'utente il 25/11/2026 (esempio
- * approvato in `docs/aree/notizie.md`): saluto, giorno, meteo della prima città, pioggia con il consiglio, scadenze,
+ * approvato dall'utente): saluto, giorno, meteo della prima città, pioggia con il consiglio, scadenze,
  * compleanni, medicine, cose da fare e per finire le notizie nuove. Quello che manca si salta, senza frasi vuote.
  * Prima era un elenco secco costruito dentro `DashboardHeader`.
  */

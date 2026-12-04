@@ -441,7 +441,7 @@ private fun SafeWebView(
     onCreateNote: ((String) -> Unit)? = null,
 ) {
     var web by remember { mutableStateOf<WebView?>(null) }
-    // Pubblicità e tracciatori bloccati per tutti (dal 02/12/2026; prima la pubblicità solo con il Premium).
+    // Pubblicità e tracciatori bloccati.
     val blockAds = true
     val appContext = LocalContext.current.applicationContext
     // Le liste dei filtri si leggono subito, fuori dal thread principale (la prima volta ci vuole circa un secondo).

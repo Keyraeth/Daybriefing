@@ -18,7 +18,7 @@ internal object Failures {
     /**
      * Scrive che [what] non è riuscito. [onlyType]: dati di salute (umore, ciclo, medicine) e testi letti da fuori
      * che possono contenerli: solo il tipo di errore, mai il suo testo né la traccia, che possono riportare il
-     * contenuto (scelta di privacy). I testi delle notifiche delle banche non vanno mai nel registro (`CLAUDE.md`).
+     * contenuto (scelta di privacy). I testi delle notifiche delle banche non vanno mai nel registro (regola di privacy).
      */
     fun log(what: String, e: Throwable, onlyType: Boolean = false) {
         if (onlyType) sink("$what: ${e.javaClass.simpleName}", null) else sink(what, e)

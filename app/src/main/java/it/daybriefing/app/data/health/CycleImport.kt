@@ -17,7 +17,7 @@ import kotlin.math.abs
 
 /**
  * Importazione del ciclo da «Il mio calendario mestruale» (Simple Design), file di backup `.pc` (richiesta
- * dell'utente del 23/11/2026; formato in docs/aree/salute.md). Il file è un flusso di Java serializzato che contiene
+ * dell'utente del 23/11/2026). Il file è un flusso di Java serializzato che contiene
  * uno ZIP; nello ZIP `cloud.db` è un database SQLite con tutto. Qui la parte che non dipende da Android (nei test);
  * la lettura del database è in [CycleFileReader].
  */

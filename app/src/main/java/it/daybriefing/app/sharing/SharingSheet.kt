@@ -65,7 +65,7 @@ import kotlinx.coroutines.tasks.await
 
 /**
  * Impostazioni › Condivisione: il mio nome e i miei gruppi (persone, inviti, cosa vedono gli altri in ciascuno).
- * Più gruppi, tutti gratis (dal 02/12/2026; prima dal secondo serviva il Premium).
+ * Più gruppi, senza limiti.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable

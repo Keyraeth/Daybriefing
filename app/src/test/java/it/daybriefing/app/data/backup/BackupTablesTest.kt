@@ -17,8 +17,8 @@ import java.io.File
 class BackupTablesTest {
 
     /**
-     * Tabelle dello schema che non stanno in nessuna [BackupPart.tables], ognuna con il suo perché
-     * (docs/aree/backup.md). Una tabella nuova va in una parte del backup oppure qui, con il motivo.
+     * Tabelle dello schema che non stanno in nessuna [BackupPart.tables], ognuna con il suo perché.
+     * Una tabella nuova va in una parte del backup oppure qui, con il motivo.
      */
     private val outsideTables = mapOf(
         // Diario del ciclo: entra nel backup con la parte Ciclo (`BackupFile.cycleDays`), ma si svuota e si riempie in

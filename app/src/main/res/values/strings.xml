@@ -1498,14 +1498,14 @@
     <string name="news_saved_offline">readable offline</string>
     <string name="news_saved_online">needs internet</string>
     <string name="summary_listen">Listen to the summary</string>
-    <!-- Player in the notification shade while reading aloud (user's choices of 25/11/2026, docs/aree/notizie.md) -->
+    <!-- Player in the notification shade while reading aloud (user's choices of 25/11/2026) -->
     <string name="read_aloud_summary_title">Today\'s summary</string>
     <string name="read_aloud_pause">Pause</string>
     <string name="read_aloud_resume">Resume</string>
     <string name="read_aloud_stop">Stop</string>
     <string name="channel_read_aloud">Read aloud</string>
     <string name="channel_read_aloud_desc">The player with pause and stop while a news story or the summary is read aloud</string>
-    <!-- "Listen to the summary", friendly style (user's choice of 25/11/2026, docs/aree/notizie.md) -->
+    <!-- "Listen to the summary", friendly style (user's choice of 25/11/2026) -->
     <string name="speak_today">Today is %1$s.</string>
     <string name="speak_date_pattern">EEEE, MMMM d</string>
     <plurals name="speak_weather">

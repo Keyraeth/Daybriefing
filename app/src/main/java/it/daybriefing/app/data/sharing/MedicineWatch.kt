@@ -10,7 +10,7 @@ import java.time.LocalDate
 import java.time.LocalTime
 
 /**
- * "Veglia" sulle medicine (per tutti dal 02/12/2026, prima Premium): se una persona del gruppo che condivide le medicine non segna una dose entro
+ * "Veglia" sulle medicine: se una persona del gruppo che condivide le medicine non segna una dose entro
  * [WatchPrefs.minutes] dall'orario, chi la segue riceve un avviso (uno solo per dose). Gira nel controllo ogni 15 minuti.
  */
 object MedicineWatch {

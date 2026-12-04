@@ -90,7 +90,7 @@ data class ShareMember(
 
 /**
  * Quante persone al massimo in un gruppo della giornata o in una lista di spese in comune (scelta dell'utente del
- * 02/12/2026, «Fino a 4», per restare nella quota gratuita di Firebase; prima 2, di più solo con il Premium). Lo stesso
+ * 02/12/2026, «Fino a 4», per restare nella quota gratuita di Firebase). Lo stesso
  * numero sta in `firestore.rules` (`max == 4`): si cambiano insieme.
  */
 const val SHARE_MAX_PEOPLE = 4

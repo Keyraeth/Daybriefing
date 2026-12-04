@@ -68,7 +68,7 @@ import javax.xml.parsers.DocumentBuilderFactory
  * Rete del consolidamento (capitolo 1, 24/11/2026): nomi che finiscono **fuori dal codice** (impostazioni, database,
  * backup, Condivisione, manifest, WorkManager, AlarmManager, canali di Android). Rinominarli o spostare una classe di
  * cartella non dà errori di compilazione ma rompe i dati già salvati, i widget già sulla Home, i lavori e le sveglie
- * già programmati (`CLAUDE.md`, «Nomi salvati»; `docs/sviluppo/refactoring.md`, regola 1.3). Se uno di questi test
+ * già programmati. Se uno di questi test
  * diventa rosso, il nome non si cambia: si torna indietro.
  */
 class SavedNamesTest {
@@ -84,7 +84,7 @@ class SavedNamesTest {
     private inline fun <reified E : Enum<E>> names() = enumValues<E>().map { it.name }
 
     @Test fun enumsWhoseNewValuesGoAtTheEnd() {
-        // Elenco di CLAUDE.md («Nomi salvati»).
+        // Enum i cui nomi sono salvati.
         assertNewOnlyAtTheEnd("SectionType", listOf("WEATHER", "DEADLINES", "MEDICINES", "TASKS", "NEWS", "MOOD", "CYCLE", "SHOPPING", "DIET", "PARCELS", "PRICES"), names<SectionType>())
         assertNewOnlyAtTheEnd(
             "BackupPart",

@@ -3,7 +3,7 @@
   Versione play: gli stessi nomi dei testi delle donazioni della versione GitHub, ma vuoti (fase 4 dell'app gratis,
   03/12/2026: scelta dell'utente di non lasciare tra i testi della play quelli delle donazioni). Esistono solo perché il
   codice comune li cita; non si mostrano mai, perché BuildConfig.DONATIONS è falso. Perché: Google Play rifiuta i link
-  alle donazioni dei privati (docs/aree/premium.md, «Due versioni dell'app»).
+  alle donazioni dei privati.
 -->
 <resources>
     <string name="support_github_who" translatable="false" />

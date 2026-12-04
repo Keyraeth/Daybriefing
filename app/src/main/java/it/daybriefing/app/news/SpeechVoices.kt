@@ -19,8 +19,8 @@ import kotlinx.coroutines.withTimeoutOrNull
 import java.util.Locale
 
 /**
- * Voce e velocità della lettura ad alta voce (Impostazioni › Lettura ad alta voce, tappa 3 del 25/11/2026; per tutti
- * dal 02/12/2026, prima solo Premium). [engine] e [name] null = «Voce del telefono»; [rate] null = velocità scelta nelle
+ * Voce e velocità della lettura ad alta voce (Impostazioni › Lettura ad alta voce, tappa 3 del 25/11/2026).
+ * [engine] e [name] null = «Voce del telefono»; [rate] null = velocità scelta nelle
  * impostazioni del telefono (come prima della tappa 3), 1 = velocità normale.
  */
 data class SpeechVoice(val engine: String? = null, val name: String? = null, val rate: Float? = null) {

@@ -11,6 +11,29 @@ habits and to-dos, deadlines and birthdays, medicines, mood, expenses, parcels, 
 
 Android 8.0 or newer.
 
+## What's inside
+
+Every feature is for everyone. You choose which sections to show on the Today screen and in which order.
+
+- **Today**: the day at a glance, with a spoken summary and a home-screen widget.
+- **Weather**: forecast for your cities, rain coming, air quality, pollen and weather alerts; the last forecast stays
+  readable without a connection.
+- **News**: the sites and topics you choose, read inside the app (text only, or the full page with ads and trackers
+  blocked), saved articles and reading aloud with natural voices.
+- **Habits and to-dos**, with their history.
+- **Deadlines and birthdays**, also imported from the phone's calendar, and one calendar with your categories and
+  colours.
+- **Health**: medicines with reminders for every dose, the cycle diary (with import from other apps), mood with your
+  week and your month, and reports to show your doctor.
+- **Expenses**: categories, budgets, currencies, recurring expenses, expenses added from your bank's notifications
+  (only from the apps you choose) and reports.
+- **Parcels** from many couriers around the world, and the **prices** of products you follow in online shops.
+- **Shopping list**, receipt reading from a photo, loyalty cards, recipes and diets.
+- **Notes** with drawings, categories and links.
+- **Sharing** (optional, up to 4 people): the day of the people you choose, shared expense lists and more, encrypted
+  on the phone before they leave.
+- **Backup** to a file or to Google Drive, app lock, themes, fonts and app icons.
+
 ## Download
 
 - **Google Play**: coming soon.
@@ -77,6 +100,12 @@ altro.
 - **Gratis, senza pubblicità e senza acquisti nell'app.** Tutte le funzioni sono per tutti.
 - **I tuoi dati restano sul telefono.** Non c'è un server di Daybriefing. La Condivisione con altre persone (fino a
   4), se la usi, passa da Firebase e solo per ciò che scegli di condividere.
+- **Cosa c'è**: 'Oggi' con il riepilogo da ascoltare e il widget; meteo con pioggia in arrivo, aria, pollini e
+  allerte; notizie lette dentro l'app senza pubblicità né tracciatori, salvate o ascoltate con voci naturali; abitudini
+  e cose da fare; scadenze, compleanni e calendario; medicine con i promemoria, ciclo, umore e resoconti per il
+  medico; spese con budget, valute, spese ricorrenti e lettura delle notifiche della banca; spedizioni di tanti
+  corrieri e prezzi dei prodotti seguiti; lista della spesa, scontrino dalla foto, carte fedeltà, ricette e diete;
+  note con disegni; backup su file o su Google Drive, blocco dell'app, temi, caratteri e icone.
 - **Scaricarla**: Google Play a breve; l'APK nella pagina [Releases](../../releases) quando la prima versione sarà
   pronta. La versione per F-Droid arriverà se ci sarà tanta richiesta.
 - **Sostenerla**: con una donazione su [GitHub Sponsors](https://github.com/sponsors/Keyraeth),

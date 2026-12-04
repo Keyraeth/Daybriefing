@@ -120,8 +120,8 @@ object PricePlan {
     data class Entry(val id: Long, val createdAt: Long, val priority: Boolean)
 
     /**
-     * Controllati come prioritari: tutti quelli scelti, o tutti con "Massima frequenza". Senza limiti dal 02/12/2026
-     * (prima, senza Premium, solo il primo scelto e i primi 5 prodotti). Stessa regola per le spedizioni.
+     * Controllati come prioritari: tutti quelli scelti, o tutti con "Massima frequenza". Senza limiti.
+     * Stessa regola per le spedizioni.
      */
     fun fastIds(items: List<Entry>, allFast: Boolean): Set<Long> =
         items.filter { allFast || it.priority }.map { it.id }.toSet()

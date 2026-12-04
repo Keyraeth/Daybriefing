@@ -20,7 +20,7 @@ import it.daybriefing.app.data.money.ExpenseCategory
 import it.daybriefing.app.data.money.MoneyRule
 
 /**
- * Regole automatiche (per tutti dal 02/12/2026, prima Premium): "se il testo contiene X, la spesa va nella categoria Y". Valgono per le spese nuove,
+ * Regole automatiche: "se il testo contiene X, la spesa va nella categoria Y". Valgono per le spese nuove,
  * scritte a mano (nella nota) o lette dalle notifiche (nel testo della notifica, che poi non si conserva).
  */
 @OptIn(ExperimentalLayoutApi::class)

@@ -43,7 +43,7 @@ import it.daybriefing.app.data.news.VoiceDownload
 
 /**
  * «Voci naturali» in Impostazioni › Lettura ad alta voce › «Voce e velocità» (tappa 5, scelte dell'utente del
- * 26/11/2026; per tutti dal 02/12/2026, prima solo Premium): le voci della lingua dei testi dell'app. Una voce non scaricata si tocca per
+ * 26/11/2026): le voci della lingua dei testi dell'app. Una voce non scaricata si tocca per
  * scaricarla, dopo una finestra che dice quanto pesa e da dove arriva; durante lo scaricamento barra e «Annulla»;
  * scaricata si sceglie, si ascolta con ▶ e si elimina. Finito lo scaricamento chiesto da qui, la voce diventa quella
  * scelta.

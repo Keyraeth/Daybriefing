@@ -49,8 +49,8 @@ import java.util.Locale
 import kotlin.math.roundToInt
 
 /**
- * Impostazioni › Lettura ad alta voce › «Voce e velocità» (tappa 3, scelte dell'utente del 25/11/2026; per tutti dal
- * 02/12/2026, prima solo Premium): velocità con un cursore da metà al doppio; voci del telefono senza internet divise
+ * Impostazioni › Lettura ad alta voce › «Voce e velocità» (tappa 3, scelte dell'utente del 25/11/2026):
+ * velocità con un cursore da metà al doppio; voci del telefono senza internet divise
  * per motore e numerate, ognuna con ▶ per sentirla; sotto, il consiglio su dove trovare voci più naturali. Dal
  * 26/11/2026 (tappa 5) anche le voci naturali, da scaricare (`NeuralVoiceGroup`).
  */

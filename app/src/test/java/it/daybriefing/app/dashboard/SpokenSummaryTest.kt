@@ -16,7 +16,7 @@ import java.time.LocalTime
 /**
  * Testo di «Ascolta il riepilogo» (modo «Amichevole», scelta dell'utente del 25/11/2026): cosa si dice, in che ordine,
  * cosa si salta. Le parole vere stanno in `strings.xml`; qui un finto vocabolario italiano con le frasi dell'esempio
- * approvato (`docs/aree/notizie.md`).
+ * approvato.
  */
 class SpokenSummaryTest {
 

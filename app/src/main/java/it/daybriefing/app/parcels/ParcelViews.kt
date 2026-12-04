@@ -520,7 +520,7 @@ private fun ParcelSheet(
                 Button(onClick = { context.openLink(page) }) { IconLabel(Icons.AutoMirrored.Rounded.OpenInNew, stringResource(R.string.parcels_open)) }
             }
             // Stato non leggibile: email già scritta a noi con il corriere e il sito, MAI il numero della spedizione
-            // (scelta dell'utente del 21/11/2026, «Più corrieri», docs/aree/spedizioni.md). Parte solo se la manda l'utente.
+            // (scelta dell'utente del 21/11/2026, «Più corrieri»). Parte solo se la manda l'utente.
             // Amazon senza passaggi letti: «I miei ordini» nel browser o nell'app di Amazon dell'utente (scelta dell'utente
             // del 24/11/2026). Al posto di «Segnala questo corriere»: per Amazon il motivo si sa già.
             if (p.carrier?.id == Carriers.AMAZON && p.events.isEmpty()) {

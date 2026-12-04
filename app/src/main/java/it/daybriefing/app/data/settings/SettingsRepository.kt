@@ -436,8 +436,8 @@ data class ReadingPrefs(
     val speakMedicineNames: Boolean = false,
     /**
      * Voce scelta per la lettura ad alta voce («motore|voce», `SpeechVoices.key`); null = voce del telefono. Con la
-     * velocità [speechRate] (percentuale, 50-200; null = quella del telefono): per tutti dal 02/12/2026 (prima solo con
-     * Premium), `SpeechVoice.of`. Non vanno nel backup: le voci sono quelle di questo telefono.
+     * velocità [speechRate] (percentuale, 50-200; null = quella del telefono):
+     * `SpeechVoice.of`. Non vanno nel backup: le voci sono quelle di questo telefono.
      */
     val speechVoice: String? = null,
     val speechRate: Int? = null,

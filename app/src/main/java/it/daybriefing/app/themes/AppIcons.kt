@@ -51,7 +51,7 @@ import it.daybriefing.app.R
 import kotlin.math.roundToInt
 
 /**
- * Icone dell'app (di tutti dal 02/12/2026, prima Premium tranne la prima): ognuna è un activity-alias nel manifest; ne è attivo uno solo.
+ * Icone dell'app: ognuna è un activity-alias nel manifest; ne è attivo uno solo.
  * Valori nuovi in fondo; gli alias non vanno mai rinominati (la schermata home li ricorda). I disegni sono generati da
  * `tools/icone/genera-icone-android.js`. Il 30/11/2026 l'utente ha scelto la 140 come icona principale e ha tolto le
  * quattro icone provvisorie: i loro alias (Night, Sunset, Forest, Paper) restano, con le combinazioni di colore della 140.

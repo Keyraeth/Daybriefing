@@ -54,7 +54,7 @@ object ThemeCatalog {
         AppTheme("ember", "Brace", true, c(0xFFFFB68F), c(0xFFE7BDAD), c(0xFFFFB0CC), c(0xFF19120E), c(0xFF261C17), c(0xFFEDE0DA)),
         AppTheme("amoled", "Nero puro", true, c(0xFFB4C4FF), c(0xFFC1C6DD), c(0xFFE1B8FF), c(0xFF000000), c(0xFF111214), c(0xFFE8E8EA)),
         AppTheme("graphite_dark", "Grafite scura", true, c(0xFFC0C8D0), c(0xFFB9C0C7), c(0xFFB4C4FF), c(0xFF151719), c(0xFF202326), c(0xFFE2E2E5), corners = 12),
-        // Ex Premium, di tutti dal 02/12/2026 (id con "p_": in fondo, mai rinominati)
+        // Temi con id "p_": in fondo, mai rinominati (gli id sono salvati)
         AppTheme("p_gold", "Oro", false, c(0xFF8C6D1F), c(0xFF6E6352), c(0xFF4A6B8A), c(0xFFFBF8EF), c(0xFFFFFFFF), c(0xFF231E14), corners = 24),
         AppTheme("p_sakura", "Ciliegio", false, c(0xFFC2477A), c(0xFF7D5A66), c(0xFF5E7FBF), c(0xFFFFF5F8), c(0xFFFFFFFF), c(0xFF261A1F), corners = 28),
         AppTheme("p_aurora", "Aurora", true, c(0xFF7EE8C9), c(0xFFB3C9E8), c(0xFFC9A8FF), c(0xFF0B1220), c(0xFF16203A), c(0xFFE4EAF5), corners = 24),

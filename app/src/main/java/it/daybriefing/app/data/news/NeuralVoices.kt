@@ -56,7 +56,7 @@ object NeuralVoices {
     /** Versione dei file su Hugging Face (26/11/2026): le impronte qui sotto sono di questa. */
     const val REVISION = "5ec43b186ef915a195d3ddbcfd9916e76c503c3f"
 
-    /** Le voci scelte dall'utente il 26/11/2026 (licenze controllate quel giorno: `docs/aree/notizie.md`). */
+    /** Le voci scelte dall'utente il 26/11/2026 (licenze controllate quel giorno, elencate in `AboutSheet`). */
     val ALL = listOf(
         NeuralVoiceSpec(
             id = "paola", label = "Paola", language = "it", path = "it/it_IT/paola/medium/it_IT-paola-medium",

@@ -26,8 +26,8 @@ import it.daybriefing.app.news.openArticle
 
 /**
  * Pagine per le donazioni, solo nella versione GitHub (scelta dell'utente del 02/12/2026: GitHub Sponsors, Liberapay e
- * Ko-fi). Le pagine aperte dall'utente nella fase 4 (04/12/2026, `docs/aree/premium.md`); gli stessi indirizzi sono nel
- * README e in FUNDING.yml del progetto pubblico (`pubblico/`). Liberapay senza la lingua nell'indirizzo, così la
+ * Ko-fi), aperte dall'utente il 04/12/2026; gli stessi indirizzi sono nel
+ * README e in `.github/FUNDING.yml`. Liberapay senza la lingua nell'indirizzo, così la
  * pagina si apre nella lingua di chi la visita.
  */
 object DonationLinks {

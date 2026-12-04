@@ -172,7 +172,7 @@ fun SettingsSheet(ui: SettingsUi, a: SettingsActions, snackbar: SnackbarHostStat
         ) {
             Text(stringResource(R.string.settings_title), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.SemiBold)
 
-            // ---- Sostieni Daybriefing: in cima, dov'era il Premium (scelta dell'utente del 02/12/2026) ----
+            // ---- Sostieni Daybriefing: in cima (scelta dell'utente del 02/12/2026) ----
             Surface(
                 color = MaterialTheme.colorScheme.primaryContainer,
                 shape = MaterialTheme.shapes.large,
