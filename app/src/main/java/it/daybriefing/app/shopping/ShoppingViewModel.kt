@@ -98,7 +98,7 @@ class ShoppingViewModel(private val c: AppContainer) : ViewModel() {
      * Le mie ricette e poi quelle che gli altri dei miei gruppi condividono con me (01/12/2026, come le carte
      * fedeltà): si guardano e se ne fa la lista della spesa, non si modificano né si mettono nelle diete.
      */
-    val allRecipes: StateFlow<List<Recipe>?> = combine(c.diets.recipes, c.sharing.peers) { mine, peers ->
+    val allRecipes: StateFlow<List<Recipe>?> = combine(c.diets.recipes, c.sharing.peerRecipes) { mine, peers ->
         mine + peers.flatMap { p -> p.areas[SharedArea.RECIPES]?.let { SharedCodec.recipesOf(it, p.key, p.member.name) }.orEmpty() }
             .sortedWith(compareBy<Recipe, String>(String.CASE_INSENSITIVE_ORDER) { it.name.trim() }.thenBy { it.ownerName.orEmpty() })
     }
@@ -108,7 +108,7 @@ class ShoppingViewModel(private val c: AppContainer) : ViewModel() {
      * Le mie carte e poi quelle che gli altri dei miei gruppi condividono con me (Impostazioni › Condivisione). Senza
      * gruppi Firebase non parte. Le carte condivise restano nella cache di Firestore: alla cassa vanno anche senza rete.
      */
-    val cards: StateFlow<List<LoyaltyCard>> = combine(c.shopping.cards, c.sharing.peers) { mine, peers ->
+    val cards: StateFlow<List<LoyaltyCard>> = combine(c.shopping.cards, c.sharing.peerCards) { mine, peers ->
         LoyaltyMath.withShared(mine, peers.flatMap { p -> p.areas[SharedArea.LOYALTY]?.let { SharedCodec.loyaltyOf(it, p.key, p.member.name) }.orEmpty() })
     }
         .flowOn(Dispatchers.Default)

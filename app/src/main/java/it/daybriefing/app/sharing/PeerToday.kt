@@ -257,7 +257,8 @@ fun PeerTodayScreen(viewKey: String, onSwitch: (String?) -> Unit, vm: PeersViewM
             val d = data
             Box(Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
                 when {
-                    peer == null || d == null -> CircularProgressIndicator(Modifier.padding(top = 48.dp))
+                    // Finché non arriva la prima risposta le sezioni vuote non vogliono dire «In attesa dei dati».
+                    peer == null || !peer.loaded || d == null -> CircularProgressIndicator(Modifier.padding(top = 48.dp))
                     d.isEmpty -> Text(
                         stringResource(if (peer.member.areas.isEmpty()) R.string.peer_nothing else R.string.peer_waiting, name),
                         style = MaterialTheme.typography.bodyLarge,

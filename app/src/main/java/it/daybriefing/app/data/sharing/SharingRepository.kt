@@ -14,9 +14,11 @@ import com.google.firebase.FirebaseNetworkException
 import com.google.firebase.Timestamp
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.DocumentSnapshot
+import com.google.firebase.firestore.FieldPath
 import com.google.firebase.firestore.FieldValue
 import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.firestore.FirebaseFirestoreException
+import com.google.firebase.firestore.Query
 import com.google.firebase.firestore.Source
 import it.daybriefing.app.data.Failures
 import it.daybriefing.app.data.NetworkMonitor
@@ -113,6 +115,8 @@ data class ShareGroup(
 /**
  * I dati che un'altra persona mi lascia vedere in un gruppo, sezione per sezione, e quando li ha aggiornati.
  * [drawings]: i disegni delle sue note (id della nota → disegno), che viaggiano a parte.
+ * [loaded]: è arrivata la prima risposta (dalla copia sul telefono o dal server); prima le sezioni vuote non vogliono
+ * dire «niente», ma «non ancora letto».
  */
 data class PeerView(
     val member: ShareMember,
@@ -121,6 +125,7 @@ data class PeerView(
     val areas: Map<SharedArea, AreaPayload>,
     val updatedAt: Long?,
     val drawings: Map<Long, Drawing> = emptyMap(),
+    val loaded: Boolean = false,
 ) {
     /** La stessa persona può essere in due gruppi (con sezioni diverse): la chiave è gruppo + persona. */
     val key: String get() = "$groupId|${member.uid}"
@@ -228,11 +233,23 @@ class SharingRepository(context: Context, private val network: NetworkMonitor) {
         }
     }.shareIn(scope, SharingStarted.WhileSubscribed(5_000), replay = 1)
 
-    /** Le altre persone dei miei gruppi con i dati che mi lasciano vedere. */
-    val peers: Flow<List<PeerView>> = groups.flatMapLatest { list ->
+    /** Le altre persone dei miei gruppi con tutti i dati che mi lasciano vedere, disegni compresi. */
+    val peers: Flow<List<PeerView>> = peersWith(null)
+
+    /**
+     * Solo le carte fedeltà (o le ricette) delle altre persone, per 'Oggi' e per le mie carte e ricette. Prima queste
+     * schermate ascoltavano tutte le sezioni e tutti i disegni degli altri: a ogni apertura di 'Oggi' dopo più di mezz'ora
+     * il server contava una lettura per ogni sezione e ogni disegno di ogni persona, anche se servivano solo le carte.
+     * Il piano gratuito di Firebase ha un tetto di letture al giorno per tutta l'app.
+     */
+    val peerCards: Flow<List<PeerView>> = peersWith(setOf(SharedArea.LOYALTY))
+    val peerRecipes: Flow<List<PeerView>> = peersWith(setOf(SharedArea.RECIPES))
+
+    /** [only]: le sole sezioni da leggere (null = tutte, con i disegni). */
+    private fun peersWith(only: Set<SharedArea>?): Flow<List<PeerView>> = groups.flatMapLatest { list ->
         val flows = list.flatMap { g ->
             val key = groupKey(g.id) ?: return@flatMap emptyList()
-            g.others.map { m -> watchAreas(g, m, key) }
+            g.others.map { m -> watchAreas(g, m, key, only) }
         }
         if (flows.isEmpty()) flowOf(emptyList()) else combine(flows) { it.toList() }
     }.shareIn(scope, SharingStarted.WhileSubscribed(5_000), replay = 1)
@@ -305,23 +322,41 @@ class SharingRepository(context: Context, private val network: NetworkMonitor) {
         }
     }
 
-    /** Le sezioni che [m] condivide in [g]: solo quelle ancora attive nel suo profilo. I disegni solo con le Note. */
-    private fun watchAreas(g: ShareGroup, m: ShareMember, key: ByteArray): Flow<PeerView> = callbackFlow {
+    /**
+     * Le sezioni che [m] condivide in [g]: solo quelle ancora attive nel suo profilo e, se c'è [only], solo quelle.
+     * I disegni solo con le Note e solo quando si leggono tutte le sezioni.
+     */
+    private fun watchAreas(g: ShareGroup, m: ShareMember, key: ByteArray, only: Set<SharedArea>?): Flow<PeerView> = callbackFlow {
         val gid = g.id
-        var view = PeerView(m, gid, g.name, emptyMap(), null)
+        val wanted = if (only == null) m.areas else m.areas intersect only
+        val all = db.collection(areasPath(gid, m.uid))
+        // Con [only] si chiedono al server solo quei documenti; se la persona non ne condivide nessuno, niente ascolto.
+        val query: Query? = when {
+            only == null -> all
+            wanted.isEmpty() -> null
+            else -> all.whereIn(FieldPath.documentId(), wanted.map { it.name })
+        }
+        var view = PeerView(m, gid, g.name, emptyMap(), null, loaded = query == null)
         trySend(view)
-        val reg = db.collection(areasPath(gid, m.uid)).addSnapshotListener(listenerExecutor) { snap, _ ->
-            snap ?: return@addSnapshotListener
+        val reg = query?.addSnapshotListener(listenerExecutor) { snap, _ ->
+            if (snap == null) {
+                // Lettura rifiutata o non riuscita: niente da aspettare, si mostra quello che c'è.
+                if (!view.loaded) {
+                    view = view.copy(loaded = true)
+                    trySend(view)
+                }
+                return@addSnapshotListener
+            }
             val areas = snap.documents.mapNotNull { d ->
-                val area = SharedArea.byName(d.id)?.takeIf { it in m.areas } ?: return@mapNotNull null
+                val area = SharedArea.byName(d.id)?.takeIf { it in wanted } ?: return@mapNotNull null
                 val payload = d.getString("box")?.let { ShareCrypto.open(key, areaPlace(gid, m.uid, area), it) }?.let(SharedCodec::decode)
                 payload?.let { area to it }
             }.toMap()
             val updated = snap.documents.mapNotNull { it.getTimestamp("updated")?.toDate()?.time }.maxOrNull()
-            view = view.copy(areas = areas, updatedAt = updated)
+            view = view.copy(areas = areas, updatedAt = updated, loaded = true)
             trySend(view)
         }
-        val drawingsReg = if (SharedArea.NOTES !in m.areas) null else db.collection(drawingsPath(gid, m.uid)).addSnapshotListener(listenerExecutor) { snap, _ ->
+        val drawingsReg = if (only != null || SharedArea.NOTES !in m.areas) null else db.collection(drawingsPath(gid, m.uid)).addSnapshotListener(listenerExecutor) { snap, _ ->
             snap ?: return@addSnapshotListener
             val drawings = snap.documents.mapNotNull { d ->
                 val id = d.id.toLongOrNull() ?: return@mapNotNull null
@@ -331,7 +366,7 @@ class SharingRepository(context: Context, private val network: NetworkMonitor) {
             trySend(view)
         }
         awaitClose {
-            reg.remove()
+            reg?.remove()
             drawingsReg?.remove()
         }
     }

@@ -60,13 +60,20 @@ class SplitsRepository(context: Context, private val sharing: SharingRepository)
     private suspend fun keyOf(id: String): ByteArray? = store.data.first()[K.key(id)]?.let(KeyVault::unwrap)
 
     /** Le mie liste in tempo reale. Quelle di cui non faccio più parte vengono dimenticate. */
-    val lists: Flow<List<SplitList>> = ids.flatMapLatest { set ->
-        if (set.isEmpty()) flowOf(emptyList()) else combine(set.sorted().map { id -> watch(id).onEach { if (it.removed) forget(id) } }) { arr ->
+    val lists: Flow<List<SplitList>> = watchLists(withExpenses = true).shareIn(scope, SharingStarted.WhileSubscribed(5_000), replay = 1)
+
+    /**
+     * [withExpenses] false: solo liste e persone, per la pulizia in background. Prima la pulizia, ogni 6 ore, rileggeva
+     * dal server anche tutte le spese di ogni lista, che non le servono: una lettura per spesa nel tetto giornaliero
+     * del piano gratuito di Firebase.
+     */
+    private fun watchLists(withExpenses: Boolean): Flow<List<SplitList>> = ids.flatMapLatest { set ->
+        if (set.isEmpty()) flowOf(emptyList()) else combine(set.sorted().map { id -> watch(id, withExpenses).onEach { if (it.removed) forget(id) } }) { arr ->
             arr.filterNot { it.removed }.sortedBy { it.meta?.name?.lowercase() ?: "" }
         }
-    }.shareIn(scope, SharingStarted.WhileSubscribed(5_000), replay = 1)
+    }
 
-    private fun watch(id: String): Flow<SplitList> = callbackFlow {
+    private fun watch(id: String, withExpenses: Boolean): Flow<SplitList> = callbackFlow {
         val uid = sharing.auth.currentUser?.uid
         val key = keyOf(id)
         if (uid == null || key == null) {
@@ -120,7 +127,7 @@ class SplitsRepository(context: Context, private val sharing: SharingRepository)
                 launch { if (sharing.lostAccess("splits/$id", uid)) trySend(SplitList(id, removed = true)) }
             }
         }
-        val regExpenses = db.collection("splits/$id/expenses").addSnapshotListener(sharing.listenerExecutor) { snap, _ ->
+        val regExpenses = if (!withExpenses) null else db.collection("splits/$id/expenses").addSnapshotListener(sharing.listenerExecutor) { snap, _ ->
             snap ?: return@addSnapshotListener
             val expenses = snap.documents.mapNotNull { d ->
                 val entry = d.getString("box")?.let { ShareCrypto.open(key, expensePlace(id, d.id), it) }
@@ -135,7 +142,7 @@ class SplitsRepository(context: Context, private val sharing: SharingRepository)
         awaitClose {
             regList.remove()
             regProfiles.remove()
-            regExpenses.remove()
+            regExpenses?.remove()
         }
     }
 
@@ -236,7 +243,7 @@ class SplitsRepository(context: Context, private val sharing: SharingRepository)
             store.edit { it[K.beat] = System.currentTimeMillis() }
         }
         val limit = System.currentTimeMillis() - SharingRepository.STALE_DAYS * 86_400_000L
-        withTimeoutOrNull(20_000) { lists.first { l -> l.all { it.members.isNotEmpty() } } }?.forEach { l ->
+        withTimeoutOrNull(20_000) { watchLists(withExpenses = false).first { l -> l.all { it.members.isNotEmpty() } } }?.forEach { l ->
             val me = l.me ?: return@forEach
             l.members.filter { !it.me && (it.lastSeen ?: Long.MAX_VALUE) < limit }.forEach { gone ->
                 runLogged("Spese in comune: persona inattiva non tolta dalla lista") {
