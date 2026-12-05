@@ -1873,6 +1873,7 @@
     </plurals>
     <string name="sharing_qr_desc">Codice QR dell\'invito</string>
     <string name="sharing_join_title">Entra in un gruppo</string>
+    <string name="split_join_title">Entra in una lista</string>
     <string name="sharing_join_text">Inquadra il QR che ti mostra l\'altra persona, oppure incolla il codice o il messaggio che ti ha mandato.</string>
     <string name="sharing_scan">Inquadra il QR</string>
     <string name="sharing_code">Codice d\'invito</string>
@@ -1881,6 +1882,7 @@
     <string name="sharing_err_offline">Serve la connessione a internet. Riprova quando sei online.</string>
     <string name="sharing_err_code">Il codice non è valido: controlla di averlo copiato per intero.</string>
     <string name="sharing_err_invite">Invito scaduto, già usato o gruppo al completo. Chiedi un nuovo invito.</string>
+    <string name="split_err_invite">Invito scaduto, già usato o lista al completo. Chiedi un nuovo invito.</string>
     <string name="sharing_err_failed">Qualcosa non ha funzionato. Riprova tra poco.</string>
     <string name="profile_switch">Di chi vedere la giornata</string>
     <string name="profile_me">%1$s (tu)</string>

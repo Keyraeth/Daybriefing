@@ -121,6 +121,7 @@ fun SplitListsCard(vm: SplitsViewModel = viewModel(factory = SplitsViewModel.Fac
                 // «Ho un codice» riconosce anche gli inviti dei gruppi della giornata (più gruppi, tutti gratis).
                 onJoin = { code -> vm.join(code, "") { showJoin = false } },
                 onDismiss = { showJoin = false },
+                title = R.string.split_join_title,
             )
         }
     }

@@ -148,7 +148,7 @@ class SharingSync(private val c: AppContainer) {
 
         /**
          * Il minimo che Android concede per un lavoro periodico è 15 minuti: è il ritardo massimo di un promemoria ad
-         * app chiusa nella versione gratuita. Con l'app aperta arriva subito.
+         * app chiusa (senza un server che lo spinga). Con l'app aperta arriva subito.
          */
         private fun scheduleNudges(context: Context) {
             val request = PeriodicWorkRequestBuilder<NudgeWorker>(15, TimeUnit.MINUTES)

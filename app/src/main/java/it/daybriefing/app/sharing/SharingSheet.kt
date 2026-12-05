@@ -1,6 +1,7 @@
 package it.daybriefing.app.sharing
 
 import android.content.Intent
+import androidx.annotation.StringRes
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
@@ -53,6 +54,7 @@ import it.daybriefing.app.data.Failures
 import it.daybriefing.app.R
 import it.daybriefing.app.data.sharing.CycleDiaryShare
 import it.daybriefing.app.data.sharing.Invite
+import it.daybriefing.app.data.sharing.InviteKind
 import it.daybriefing.app.data.sharing.ShareGroup
 import it.daybriefing.app.data.sharing.ShareMember
 import it.daybriefing.app.data.sharing.ShareProblem
@@ -529,8 +531,12 @@ internal fun InviteDialog(
     )
 }
 
+/**
+ * «Ho un codice»: entra in un gruppo o in una lista di spese in comune, da tutti e due i pannelli. Il titolo dice dove
+ * si è ([title]); il rifiuto di un invito segue il codice scritto, che può essere dell'altro tipo.
+ */
 @Composable
-internal fun JoinDialog(busy: Boolean, problem: ShareProblem?, onJoin: (String) -> Unit, onDismiss: () -> Unit) {
+internal fun JoinDialog(busy: Boolean, problem: ShareProblem?, onJoin: (String) -> Unit, onDismiss: () -> Unit, @StringRes title: Int = R.string.sharing_join_title) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     var code by rememberSaveable { mutableStateOf("") }
@@ -540,7 +546,7 @@ internal fun JoinDialog(busy: Boolean, problem: ShareProblem?, onJoin: (String) 
     var tried by remember { mutableStateOf(false) }
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text(stringResource(R.string.sharing_join_title)) },
+        title = { Text(stringResource(title)) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 Text(stringResource(R.string.sharing_join_text), style = MaterialTheme.typography.bodyMedium)
@@ -585,7 +591,7 @@ internal fun JoinDialog(busy: Boolean, problem: ShareProblem?, onJoin: (String) 
                     modifier = Modifier.fillMaxWidth(),
                 )
                 if (busy) LinearProgressIndicator(Modifier.fillMaxWidth())
-                if (tried) problem?.let { Text(stringResource(problemText(it)), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error) }
+                if (tried) problem?.let { Text(stringResource(joinProblemText(it, code)), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error) }
             }
         },
         confirmButton = {
@@ -600,6 +606,10 @@ private fun qrBitmap(text: String): ImageBitmap {
     val pixels = IntArray(m.width * m.height) { i -> if (m.get(i % m.width, i / m.width)) android.graphics.Color.BLACK else android.graphics.Color.WHITE }
     return android.graphics.Bitmap.createBitmap(pixels, m.width, m.height, android.graphics.Bitmap.Config.ARGB_8888).asImageBitmap()
 }
+
+/** Come [problemText], ma un invito di una lista rifiutato parla di lista e non di gruppo. */
+private fun joinProblemText(p: ShareProblem, code: String) =
+    if (p == ShareProblem.INVITE_UNUSABLE && Invite.parse(code)?.kind == InviteKind.SPLIT) R.string.split_err_invite else problemText(p)
 
 internal fun problemText(p: ShareProblem) = when (p) {
     ShareProblem.OFFLINE -> R.string.sharing_err_offline

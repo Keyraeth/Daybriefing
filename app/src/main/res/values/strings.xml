@@ -1814,6 +1814,7 @@
     </plurals>
     <string name="sharing_qr_desc">Invite QR code</string>
     <string name="sharing_join_title">Join a group</string>
+    <string name="split_join_title">Join a list</string>
     <string name="sharing_join_text">Scan the QR code the other person shows you, or paste the code or the message they sent you.</string>
     <string name="sharing_scan">Scan the QR code</string>
     <string name="sharing_code">Invite code</string>
@@ -1822,6 +1823,7 @@
     <string name="sharing_err_offline">An internet connection is needed. Try again when you are online.</string>
     <string name="sharing_err_code">The code is not valid: check that you copied all of it.</string>
     <string name="sharing_err_invite">The invite has expired, was already used, or the group is full. Ask for a new invite.</string>
+    <string name="split_err_invite">The invite has expired, was already used, or the list is full. Ask for a new invite.</string>
     <string name="sharing_err_failed">Something went wrong. Try again shortly.</string>
     <string name="profile_switch">Whose day to see</string>
     <string name="profile_me">%1$s (you)</string>
