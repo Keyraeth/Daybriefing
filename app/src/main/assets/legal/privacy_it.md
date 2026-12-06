@@ -1,6 +1,6 @@
 # Informativa sulla privacy
 
-Ultimo aggiornamento: 3 dicembre 2026
+Ultimo aggiornamento: 6 dicembre 2026
 
 Daybriefing è pensata per funzionare sul tuo telefono. È gratis, senza pubblicità e senza acquisti nell'app. Non ha account, non raccoglie statistiche d'uso e non vende i tuoi dati; li condivide solo con le persone che scegli tu, se attivi la Condivisione. Questa pagina spiega quali dati usa, dove restano e quando escono dal telefono.
 
@@ -46,7 +46,7 @@ Per funzionare l'app scarica informazioni da servizi esterni. In queste richiest
 - **Cifratura**: nome, scelte e contenuti vengono cifrati sul telefono (AES-256) con una chiave del gruppo che si trova solo sui telefoni delle persone del gruppo e viaggia solo dentro il codice d'invito (QR o messaggio che mandi tu). Il server vede solo testo illeggibile, gli identificativi anonimi dei membri e gli orari degli aggiornamenti.
 - **Dove**: Google Cloud Firestore (servizio Firebase di Google), con i dati conservati a Milano (Italia). Google agisce come fornitore del servizio e si applicano le sue condizioni di Firebase. Come per ogni collegamento, Google vede l'indirizzo IP del telefono.
 - **Più gruppi**: puoi essere in più gruppi (es. "Coppia" e "Famiglia"), ognuno con la sua chiave e con le sezioni che scegli per quel gruppo. Anche il nome del gruppo è cifrato.
-- **Veglia sulle medicine** (facoltativa): se la attivi per una persona che ti condivide le medicine, il tuo telefono legge ogni 15 minuti circa le sue medicine condivise e ti avvisa se una dose non è segnata in tempo. Il controllo avviene sul tuo telefono: non viene inviato nulla in più.
+- **Veglia sulle medicine** (facoltativa): se la attivi per una persona che ti condivide le medicine, il tuo telefono legge le sue medicine condivise quando una sua dose arriva all'attesa che hai scelto, e comunque ogni 2 ore circa, e ti avvisa se una dose non è segnata in tempo. Il controllo avviene sul tuo telefono, che tiene solo gli orari delle sue dosi di oggi non ancora segnate: non viene inviato nulla in più.
 - **Ricordaglielo**: se ricordi a un'altra persona del gruppo una cosa da fare, il promemoria (il tuo nome e il titolo della cosa, cifrati come il resto) passa dal server e viene eliminato appena arriva sul suo telefono. Ad app chiusa il suo telefono controlla ogni 15 minuti circa se ce ne sono.
 - **Spese in comune**: ogni lista (es. "Casa", "Vacanza") ha le sue persone, il suo invito e la sua chiave; chi è in una lista vede solo le spese di quella lista e il tuo nome, nient'altro di te. Sul server ci sono i membri (identificativi anonimi) e, cifrati, il nome della lista, i nomi delle persone e le spese (titolo, importo, chi ha pagato, come si divide, giorno). Se esci, le spese che hai inserito restano nella lista perché servono ai conti degli altri; quando esce l'ultima persona la lista viene eliminata con tutte le spese.
 - **Inviti**: valgono 24 ore e per una persona sola. Chi riceve il codice può entrare nel gruppo: mandalo solo alla persona giusta.

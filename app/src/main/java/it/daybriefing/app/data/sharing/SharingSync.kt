@@ -49,7 +49,13 @@ class SharingSync(private val c: AppContainer) {
         // "Ricordaglielo" ad app chiusa: controllo ogni 15 minuti, solo mentre si è in un gruppo.
         launch {
             c.sharing.local.map { it.grouped }.distinctUntilChanged().collect { grouped ->
-                if (grouped) scheduleNudges(c.appContext) else WorkManager.getInstance(c.appContext).cancelUniqueWork(NUDGE_WORK)
+                if (grouped) {
+                    scheduleNudges(c.appContext)
+                } else {
+                    WorkManager.getInstance(c.appContext).cancelUniqueWork(NUDGE_WORK)
+                    // Senza il controllo la Veglia non butterebbe più gli orari delle dosi che conosceva.
+                    if (c.sharing.watchPlans().isNotEmpty()) c.sharing.saveWatchPlans(emptySet())
+                }
             }
         }
         // Per ogni gruppo, le sezioni che ci condivido (ognuna parte per conto suo quando cambia).

@@ -1,6 +1,6 @@
 # Privacy policy
 
-Last updated: 3 December 2026
+Last updated: 6 December 2026
 
 Daybriefing is designed to work on your phone. It is free, with no ads and no in-app purchases. It has no accounts, collects no usage statistics, and never sells your data; it shares it only with the people you choose, if you turn on Sharing. This page explains which data it uses, where it stays and when it leaves the phone.
 
@@ -46,7 +46,7 @@ It is off until you create a group or join someone else's (Settings › Sharing)
 - **Encryption**: name, choices and content are encrypted on the phone (AES-256) with a group key that exists only on the phones of the people in the group and travels only inside the invite code (the QR code or the message you send). The server sees only unreadable text, the members' anonymous identifiers and the update times.
 - **Where**: Google Cloud Firestore (Google's Firebase service), with data stored in Milan (Italy). Google acts as the service provider and its Firebase terms apply. As with any connection, Google sees the phone's IP address.
 - **More groups**: you can be in several groups (e.g. "Couple" and "Family"), each with its own key and with the sections you choose for that group. The group name is encrypted too.
-- **Medicine watch** (optional): if you turn it on for a person who shares their medicines with you, your phone reads their shared medicines about every 15 minutes and alerts you if a dose is not marked in time. The check happens on your phone: nothing more is sent.
+- **Medicine watch** (optional): if you turn it on for a person who shares their medicines with you, your phone reads their shared medicines when one of their doses reaches the wait you chose, and anyway about every 2 hours, and alerts you if a dose is not marked in time. The check happens on your phone, which keeps only the times of their doses for today not yet marked: nothing more is sent.
 - **Remind them**: if you remind another person in the group of something to do, the reminder (your name and the title of the item, encrypted like everything else) goes through the server and is deleted as soon as it reaches their phone. When the app is closed, their phone checks for reminders about every 15 minutes.
 - **Shared expenses**: each list (e.g. "Home", "Holiday") has its own people, invite and key; people in a list see only that list's expenses and your name, nothing else of yours. The server holds the members (anonymous identifiers) and, encrypted, the list name, the people's names and the expenses (title, amount, who paid, how it is split, day). If you leave, the expenses you added stay in the list because the others need them for their balances; when the last person leaves, the list is deleted with all its expenses.
 - **Invites**: are valid for 24 hours and for one person only. Whoever receives the code can join the group: send it only to the right person.

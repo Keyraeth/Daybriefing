@@ -198,6 +198,7 @@ class SharingRepository(context: Context, private val network: NetworkMonitor) {
         val watch = stringSetPreferencesKey("watch")
         val watchMinutes = intPreferencesKey("watch_minutes")
         val watchDone = stringSetPreferencesKey("watch_done")
+        val watchPlans = stringSetPreferencesKey("watch_plans")
     }
 
     private val data: Flow<Preferences> = store.data
@@ -509,6 +510,11 @@ class SharingRepository(context: Context, private val network: NetworkMonitor) {
     }
 
     suspend fun markWatchNotified(key: String) = store.edit { it[K.watchDone] = it[K.watchDone].orEmpty() + key }
+
+    /** Cosa la Veglia sa di ogni persona seguita dall'ultima lettura (righe di [MedicineWatch.Plan]). */
+    suspend fun watchPlans(): Set<String> = prefs()[K.watchPlans].orEmpty()
+
+    suspend fun saveWatchPlans(plans: Set<String>) = store.edit { it[K.watchPlans] = plans }
 
     /** I dati di una sezione di un'altra persona, letti adesso dal server (per i controlli in background). */
     suspend fun fetchArea(gid: String, uid: String, area: SharedArea): AreaPayload? {
